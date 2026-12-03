@@ -62,6 +62,10 @@
                             <input type="number" name="maintenance" value="{{ $bill->maintenance }}" class="w-full border-gray-300 dark:border-gray-600 dark:bg-gray-700 dark:text-white rounded-lg shadow-sm">
                         </div>
                     </div>
+                    <label class="block text-sm font-bold text-gray-700 dark:text-gray-300">
+                        Prior balance adjustment
+                        <input type="number" name="arrears" value="{{ old('arrears', $bill->arrears) }}" class="mt-2 w-full rounded-lg border-gray-300 shadow-sm dark:border-gray-600 dark:bg-gray-700 dark:text-white">
+                    </label>
                 </div>
 
                 <div class="bg-blue-50 dark:bg-blue-900/10 p-5 rounded-xl border border-blue-100 dark:border-blue-800 mb-6">
@@ -81,7 +85,7 @@
                                 <div class="flex items-center gap-2">
                                     <input type="file" name="electricity_proof" class="text-xs w-full text-gray-500 dark:text-gray-300">
                                     @if($bill->electricity_proof)
-                                        <a href="{{ asset('storage/'.$bill->electricity_proof) }}" target="_blank" class="flex-shrink-0 bg-white dark:bg-gray-700 border border-gray-300 dark:border-gray-500 text-blue-600 dark:text-blue-400 px-2 py-1 rounded text-xs font-bold hover:bg-gray-50">View</a>
+                                        <a href="{{ route('landlord.proof.download', [$bill->id, 'electricity_proof']) }}" target="_blank" class="flex-shrink-0 bg-white dark:bg-gray-700 border border-gray-300 dark:border-gray-500 text-blue-600 dark:text-blue-400 px-2 py-1 rounded text-xs font-bold hover:bg-gray-50">View</a>
                                     @endif
                                 </div>
                             </div>
@@ -97,7 +101,7 @@
                                 <div class="flex items-center gap-2">
                                     <input type="file" name="water_proof" class="text-xs w-full text-gray-500 dark:text-gray-300">
                                     @if($bill->water_proof)
-                                        <a href="{{ asset('storage/'.$bill->water_proof) }}" target="_blank" class="flex-shrink-0 bg-white dark:bg-gray-700 border border-gray-300 dark:border-gray-500 text-blue-600 dark:text-blue-400 px-2 py-1 rounded text-xs font-bold hover:bg-gray-50">View</a>
+                                        <a href="{{ route('landlord.proof.download', [$bill->id, 'water_proof']) }}" target="_blank" class="flex-shrink-0 bg-white dark:bg-gray-700 border border-gray-300 dark:border-gray-500 text-blue-600 dark:text-blue-400 px-2 py-1 rounded text-xs font-bold hover:bg-gray-50">View</a>
                                     @endif
                                 </div>
                             </div>
@@ -113,7 +117,7 @@
                                 <div class="flex items-center gap-2">
                                     <input type="file" name="gas_proof" class="text-xs w-full text-gray-500 dark:text-gray-300">
                                     @if($bill->gas_proof)
-                                        <a href="{{ asset('storage/'.$bill->gas_proof) }}" target="_blank" class="flex-shrink-0 bg-white dark:bg-gray-700 border border-gray-300 dark:border-gray-500 text-blue-600 dark:text-blue-400 px-2 py-1 rounded text-xs font-bold hover:bg-gray-50">View</a>
+                                        <a href="{{ route('landlord.proof.download', [$bill->id, 'gas_proof']) }}" target="_blank" class="flex-shrink-0 bg-white dark:bg-gray-700 border border-gray-300 dark:border-gray-500 text-blue-600 dark:text-blue-400 px-2 py-1 rounded text-xs font-bold hover:bg-gray-50">View</a>
                                     @endif
                                 </div>
                             </div>
@@ -129,7 +133,7 @@
                                 <div class="flex items-center gap-2">
                                     <input type="file" name="internet_proof" class="text-xs w-full text-gray-500 dark:text-gray-300">
                                     @if($bill->internet_proof)
-                                        <a href="{{ asset('storage/'.$bill->internet_proof) }}" target="_blank" class="flex-shrink-0 bg-white dark:bg-gray-700 border border-gray-300 dark:border-gray-500 text-blue-600 dark:text-blue-400 px-2 py-1 rounded text-xs font-bold hover:bg-gray-50">View</a>
+                                        <a href="{{ route('landlord.proof.download', [$bill->id, 'internet_proof']) }}" target="_blank" class="flex-shrink-0 bg-white dark:bg-gray-700 border border-gray-300 dark:border-gray-500 text-blue-600 dark:text-blue-400 px-2 py-1 rounded text-xs font-bold hover:bg-gray-50">View</a>
                                     @endif
                                 </div>
                             </div>
@@ -152,4 +156,4 @@
             </form>
         </div>
     </div>
-</x-app-layout> 
+</x-app-layout>
