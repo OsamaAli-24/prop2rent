@@ -67,6 +67,10 @@ return [
 
     'timezone' => 'UTC',
 
+    'billing_timezone' => env('BILLING_TIMEZONE', 'Asia/Karachi'),
+
+    'billing_email_enabled' => (bool) env('BILLING_EMAIL_ENABLED', true),
+
     /*
     |--------------------------------------------------------------------------
     | Application Locale Configuration

@@ -20,6 +20,30 @@ test('reset password link can be requested', function () {
     Notification::assertSentTo($user, ResetPassword::class);
 });
 
+test('password reset requests use the same confirmation for registered and unregistered addresses', function () {
+    Notification::fake();
+    $user = User::factory()->create();
+    $confirmation = 'If an account matches that email, we’ll send a password reset link.';
+
+    $this->post('/forgot-password', ['email' => 'unknown@example.test'])
+        ->assertSessionHasNoErrors()->assertSessionHas('status', $confirmation);
+    Notification::assertNothingSent();
+    $this->post('/forgot-password', ['email' => $user->email])
+        ->assertSessionHasNoErrors()->assertSessionHas('status', $confirmation);
+    Notification::assertSentTo($user, ResetPassword::class);
+});
+
+test('password reset links have a request limit', function () {
+    Notification::fake();
+
+    for ($request = 0; $request < 6; $request++) {
+        $this->post('/forgot-password', ['email' => 'unknown@example.test'])->assertRedirect();
+    }
+
+    $this->post('/forgot-password', ['email' => 'unknown@example.test'])->assertTooManyRequests();
+    Notification::assertNothingSent();
+});
+
 test('reset password screen can be rendered', function () {
     Notification::fake();
 

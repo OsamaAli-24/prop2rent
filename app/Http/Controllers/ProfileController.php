@@ -2,7 +2,11 @@
 
 namespace App\Http\Controllers;
 
+use App\Enums\WorkspaceRole;
 use App\Http\Requests\ProfileUpdateRequest;
+use App\Models\Bill;
+use App\Models\Building;
+use App\Models\Lease;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
@@ -48,6 +52,16 @@ class ProfileController extends Controller
 
         $user = $request->user();
 
+        if ($user->workspaceMemberships()->where('role', WorkspaceRole::Admin->value)->exists()) {
+            return back()->withErrors(['password' => 'Contact your installation administrator to transfer workspace access before closing this account.'], 'userDeletion');
+        }
+
+        if ($user->is_super_admin || Bill::where('tenant_id', $user->id)->exists() || Building::where('user_id', $user->id)->exists()
+            || Lease::where('tenant_id', $user->id)->exists()
+            || Lease::whereHas('building', fn ($query) => $query->where('user_id', $user->id))->exists()) {
+            return back()->withErrors(['password' => 'This account has lease history. Contact the building administrator about account closure.'], 'userDeletion');
+        }
+
         Auth::logout();
 
         $user->delete();
@@ -57,6 +71,7 @@ class ProfileController extends Controller
 
         return Redirect::to('/');
     }
+
     /**
      * Update the user's theme preference.
      */

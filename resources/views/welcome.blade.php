@@ -1,76 +1,116 @@
 <!DOCTYPE html>
-<html lang="{{ str_replace('_', '-', app()->getLocale()) }}">
-    <head>
-        <meta charset="utf-8">
-        <meta name="viewport" content="width=device-width, initial-scale=1">
-        <title>Building Management System</title>
+<html class="public-theme" lang="{{ str_replace('_', '-', app()->getLocale()) }}">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Manage rent, utility charges, and tenant payments with Prop2Rent.">
+    <meta name="color-scheme" content="light dark">
+    <title>Prop2Rent | Rent and utility billing</title>
+    <link rel="stylesheet" href="{{ asset('brand.css') }}">
+    <link rel="stylesheet" href="{{ asset('landing.css') }}">
+    <script src="{{ asset('landing.js') }}" defer></script>
+</head>
+<body>
+    <a class="skip-link" href="#main">Skip to content</a>
 
-        <link rel="preconnect" href="https://fonts.bunny.net">
-        <link href="https://fonts.bunny.net/css?family=plus-jakarta-sans:400,500,600,700,800" rel="stylesheet" />
+    <header id="top" class="shell site-header" tabindex="-1">
+        <x-product-wordmark />
 
-        <script src="https://cdn.tailwindcss.com"></script>
-        
-        <style>
-            body { font-family: 'Plus Jakarta Sans', sans-serif; }
-        </style>
-    </head>
-    <body class="h-screen flex flex-col justify-between items-center relative overflow-hidden">
+        <nav class="section-nav" aria-label="Main navigation">
+            <a href="#billing">How it works</a>
+            <a href="#deployment">Deployment</a>
+        </nav>
 
-        <div class="absolute inset-0 z-0">
-            <img src="https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?q=80&w=2070&auto=format&fit=crop" 
-                 class="w-full h-full object-cover" 
-                 alt="Building Background">
-            
-            <div class="absolute inset-0 bg-black/40"></div>
+        <div class="account-nav">
+            @auth
+                <a class="button button-small" href="{{ route('dashboard') }}">Dashboard</a>
+            @else
+                <a class="button button-small button-outline" href="{{ route('login') }}">Sign in</a>
+            @endauth
         </div>
+    </header>
 
-        <div class="relative z-10"></div>
+    <main id="main" class="shell">
+        <section class="hero" aria-labelledby="hero-title">
+            <div class="hero-copy">
+                <h1 id="hero-title">Run your building.<br><span>Simplify billing.</span></h1>
+                <p>Manage rent, utility charges, and tenant payments in one place.</p>
 
-        <div class="relative z-10 w-full max-w-lg px-6">
-            <div class="bg-white/95 backdrop-blur-sm p-10 rounded-2xl shadow-2xl border border-white/50">
-                
-                <div class="text-center mb-8">
-                    <div class="inline-flex items-center justify-center w-14 h-14 bg-black text-white rounded-lg mb-4 shadow-lg">
-                        <svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4" />
+                <div class="hero-actions">
+                    <a class="button" href="{{ route(auth()->check() ? 'dashboard' : 'register') }}">
+                        {{ auth()->check() ? 'Dashboard' : 'Create account' }}
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <path d="M5 12h14m-7-7 7 7-7 7"/>
                         </svg>
-                    </div>
-                    <h1 class="text-4xl font-extrabold text-black tracking-tight uppercase">BMS Portal</h1>
-                    <p class="text-gray-600 mt-2 font-medium">Building Management System</p>
+                    </a>
+                    <a class="text-link" href="#billing">See how it works</a>
                 </div>
-
-                <hr class="border-gray-300 mb-8">
-
-                @if (Route::has('login'))
-                    <div class="flex flex-row justify-between items-center gap-4">
-                        @auth
-                            <a href="{{ url('/dashboard') }}" class="w-full text-center py-3 bg-black text-white font-bold rounded-lg hover:bg-gray-800 transition shadow-lg">
-                                Go to Dashboard
-                            </a>
-                        @else
-                            <a href="{{ route('login') }}" 
-                               class="w-1/2 text-center py-3 px-4 bg-black text-white font-bold rounded-lg hover:bg-gray-800 transition shadow-lg transform hover:-translate-y-0.5">
-                                Login
-                            </a>
-
-                            @if (Route::has('register'))
-                                <a href="{{ route('register') }}" 
-                                   class="w-1/2 text-center py-3 px-4 bg-white border-2 border-black text-black font-bold rounded-lg hover:bg-black hover:text-white transition shadow-lg transform hover:-translate-y-0.5">
-                                    Register
-                                </a>
-                            @endif
-                        @endauth
-                    </div>
-                @endif
-
             </div>
-        </div>
 
-        <div class="relative z-10 pb-8 text-center">
-            <p class="text-sm font-bold text-white tracking-widest uppercase drop-shadow-md">
-                &copy; 2025 Building Management System
-            </p>
-        </div>
+            <picture class="hero-media">
+                <source media="(max-width: 760px)" srcset="{{ asset('images/landing-courtyard-small.webp') }}">
+                <img src="{{ asset('images/landing-courtyard.webp') }}" width="1280" height="960"
+                     alt="Sunlit limestone offices beside a tree-lined courtyard" fetchpriority="high">
+            </picture>
+        </section>
 
-    </body>
+        <section class="billing" id="billing" aria-labelledby="billing-title">
+            <h2 id="billing-title">A simpler billing cycle</h2>
+            <ol class="billing-steps">
+                <li>
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18m-12 5h2m3 0h2"/>
+                    </svg>
+                    <h3>Set up charges</h3>
+                    <p>Set rent, enter grid and solar readings, and split shared lift costs.</p>
+                </li>
+                <li>
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6M8 13h8m-8 4h8"/>
+                    </svg>
+                    <h3>Issue monthly bills</h3>
+                    <p>Prepare invoices for active leases. Tenants see their own charges in their portal.</p>
+                </li>
+                <li>
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 10h18m-14 5h4"/>
+                    </svg>
+                    <h3>Review payments</h3>
+                    <p>Tenants upload proof of payment. Owners review submissions and track balances.</p>
+                </li>
+            </ol>
+        </section>
+
+        <section class="deployment" id="deployment" aria-labelledby="deployment-title">
+            <img src="{{ asset('images/landing-lobby.webp') }}" width="880" height="660" loading="lazy" decoding="async"
+                 alt="Elevator lobby with stone walls and floor-to-ceiling windows">
+
+            <div class="deployment-copy">
+                <h2 id="deployment-title">Run in the cloud or on site</h2>
+                <dl>
+                    <div>
+                        <dt>Cloud deployment</dt>
+                        <dd>Manage multiple property workspaces from one installation, with separate access for each team.</dd>
+                    </div>
+                    <div>
+                        <dt>Self-hosted deployment</dt>
+                        <dd>Install with Docker Compose and manage the database, storage, and backups on your own infrastructure.</dd>
+                    </div>
+                </dl>
+            </div>
+        </section>
+    </main>
+
+    <footer class="shell site-footer">
+        <span>&copy; {{ now()->year }} Prop2Rent</span>
+        <a class="back-to-top" href="#top">
+            <svg viewBox="0 0 40 40" width="32" height="32" fill="none" aria-hidden="true">
+                <circle class="back-to-top-track" cx="20" cy="20" r="16" />
+                <circle class="back-to-top-progress" cx="20" cy="20" r="16" pathLength="1" />
+                <path class="back-to-top-arrow" d="M20 26V14m-5 5 5-5 5 5" />
+            </svg>
+            Back to top
+        </a>
+    </footer>
+</body>
 </html>

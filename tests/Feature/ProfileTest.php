@@ -1,6 +1,8 @@
 <?php
 
+use App\Enums\WorkspaceRole;
 use App\Models\User;
+use App\Models\Workspace;
 
 test('profile page is displayed', function () {
     $user = User::factory()->create();
@@ -82,4 +84,16 @@ test('correct password must be provided to delete account', function () {
         ->assertRedirect('/profile');
 
     $this->assertNotNull($user->fresh());
+});
+
+test('a workspace owner without a building cannot orphan their workspace by closing the account', function () {
+    $owner = User::factory()->create();
+    $workspace = Workspace::create(['name' => 'QA Workspace']);
+    $workspace->memberships()->create(['user_id' => $owner->id, 'role' => WorkspaceRole::Admin]);
+
+    $this->actingAs($owner)->from('/profile')->delete('/profile', ['password' => 'password'])
+        ->assertRedirect('/profile')->assertSessionHasErrorsIn('userDeletion', 'password');
+
+    $this->assertAuthenticatedAs($owner);
+    expect($workspace->memberships()->sole()->user_id)->toBe($owner->id);
 });
